@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#050810"/>
+<meta name="description" content="Tamara Business Model — CEO Briefing. Interactive deep-dive into Tamara's FY2025 revenue streams, financials, cost structure, and strategic position in the GCC."/>
+<meta name="color-scheme" content="dark"/>
+<title>Tamara — Business Model | CEO Briefing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/></noscript>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300e5a0'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Inter,sans-serif' font-size='36' font-weight='800' fill='%23050810'%3ET%3C/text%3E%3C/svg%3E"/>
+
+<style>
+  :root{
+    --bg:#050810; --bg2:#080d1a;
+    --card:rgba(255,255,255,.04); --card2:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14);
+    --green:#00e5a0; --green2:#00c87a;
+    --blue:#3b82f6; --purple:#8b5cf6;
+    --gold:#f59e0b; --pink:#ec4899;
+    --red:#f87171; --orange:#fb923c;
+    --text:#f1f5f9; --muted:#64748b; --light:#94a3b8;
+    --ok:#22c55e;
+    --shadow:0 24px 60px -20px rgba(0,229,160,.25);
+    --sysFont:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Inter',var(--sysFont);
+    font-size:16px;line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img,svg,canvas{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* SCROLL PROGRESS */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--blue),var(--purple));z-index:200;transition:width .1s linear;will-change:width}
+
+  /* LOADER */
+  #loader{position:fixed;inset:0;background:var(--bg);z-index:300;display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+  #loader.hide{opacity:0;visibility:hidden}
+  .loader-mark{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:#000;font-family:'Space Grotesk',var(--sysFont);animation:pulse 1.2s ease-in-out infinite;box-shadow:0 0 40px rgba(0,229,160,.5)}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.85}}
+
+  /* CANVAS BG */
+  #canvas-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;background:rgba(5,8,16,.72);backdrop-filter:saturate(140%) blur(18px);-webkit-backdrop-filter:saturate(140%) blur(18px);border-bottom:1px solid var(--border);transition:padding .25s}
+  nav.scrolled{padding-top:10px;padding-bottom:10px;background:rgba(5,8,16,.88)}
+  .nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .nav-logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--green),var(--blue));border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#000;font-family:'Space Grotesk',var(--sysFont)}
+  .nav-logo-text{font-family:'Space Grotesk',var(--sysFont);font-weight:700;font-size:17px;letter-spacing:-.5px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--light);font-size:13px;font-weight:500;transition:color .2s;position:relative;padding:4px 0}
+  .nav-links a:hover,.nav-links a.active{color:var(--green)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--green);border-radius:1px}
+  .nav-badge{font-size:11px;color:var(--green);background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.3);padding:5px 12px;border-radius:20px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+
+  /* MOBILE NAV */
+  .nav-toggle{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--card);align-items:center;justify-content:center;position:relative}
+  .nav-toggle span{position:absolute;left:10px;right:10px;height:2px;background:var(--text);border-radius:1px;transition:transform .3s,top .3s,opacity .2s}
+  .nav-toggle span:nth-child(1){top:13px}
+  .nav-toggle span:nth-child(2){top:19px}
+  .nav-toggle span:nth-child(3){top:25px}
+  .nav-toggle.open span:nth-child(1){top:19px;transform:rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){top:19px;transform:rotate(-45deg)}
+  .mobile-menu{position:fixed;top:62px;left:0;right:0;background:rgba(5,8,16,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 20px 24px;display:none;flex-direction:column;gap:4px;z-index:99;transform:translateY(-8px);opacity:0;transition:transform .25s,opacity .25s}
+  .mobile-menu.open{display:flex;transform:translateY(0);opacity:1}
+  .mobile-menu a{padding:14px 12px;border-radius:10px;color:var(--text);font-size:15px;font-weight:500;border:1px solid transparent;transition:background .2s,border-color .2s}
+  .mobile-menu a:hover,.mobile-menu a:active{background:var(--card);border-color:var(--border)}
+
+  /* CONTAINER */
+  .container{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
+  section{position:relative;z-index:1}
+
+  /* HERO */
+  .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px clamp(16px,4vw,40px) 60px;max-width:1200px;margin:0 auto}
+  .hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.22);border-radius:30px;padding:7px 16px;font-size:11px;font-weight:600;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+  .hero-tag-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:dot 2s infinite;box-shadow:0 0 8px var(--green)}
+  @keyframes dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+  .hero h1{font-family:'Space Grotesk',var(--sysFont);font-size:clamp(38px,6.2vw,80px);font-weight:700;line-height:1.04;letter-spacing:-2px;margin-bottom:22px}
+  .hero h1 span{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-sub{font-size:clamp(15px,1.8vw,18px);color:var(--light);line-height:1.65;max-width:560px;margin-bottom:36px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#000;box-shadow:var(--shadow)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 50px -10px rgba(0,229,160,.5)}
+  .btn-ghost{background:var(--card);border:1px solid var(--border2);color:var(--text)}
+  .btn-ghost:hover{background:var(--card2)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px}
+  .hero-stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;backdrop-filter:blur(10px);transition:border-color .25s,transform .25s}
+  .hero-stat:hover{border-color:rgba(0,229,160,.3);transform:translateY(-3px)}
+  .hero-stat-val{font-family:'Space Grotesk',var(--sysFont);font-size:clamp(22px,3.2vw,32px);font-weight:700;color:var(--green);line-height:1}
+  .hero-stat-label{font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:500;letter-spacing:.2px}
+
+  /* ORBITAL */
+  .hero-right{display:flex;justify-content:center;align-items:center}
+  .orbital{position:relative;width:min(400px,90vw);aspect-ratio:1/1}
+  .orbital-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1/1;background:linear-gradient(135deg,var(--green),var(--blue));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',var(--sysFont);font-weight:700;font-size:13px;color:#000;box-shadow:0 0 60px rgba(0,229,160,.4),inset 0 2px 10px rgba(255,255,255,.2)}
+  .orbit{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+  .orbit-1{width:40%;height:40%;animation:spin 9s linear infinite}
+  .orbit-2{width:62%;height:62%;animation:spin 15s linear infinite reverse}
+  .orbit-3{width:90%;height:90%;animation:spin 22s linear infinite}
+  @keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;top:0;left:50%;transform:translate(-50%,-50%)}
+  .orbit-dot-1{background:var(--green);box-shadow:0 0 14px var(--green)}
+  .orbit-dot-2{background:var(--blue);box-shadow:0 0 14px var(--blue)}
+  .orbit-dot-3{background:var(--purple);box-shadow:0 0 14px var(--purple)}
+  .orbit-label{position:absolute;font-size:10px;font-weight:600;color:var(--light);white-space:nowrap;top:0;left:50%;transform:translate(-50%,-28px)}
+
+  /* SECTION */
+  .section-header{text-align:center;margin-bottom:56px;max-width:680px;margin-left:auto;margin-right:auto}
+  .section-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding:4px 12px;background:rgba(0,229,160,.06);border-radius:20px}
+  .section-title{font-family:'Space Grotesk',var(--sysFont);font-size:clamp(26px,4.2vw,46px);font-weight:700;letter-spacing:-1px;margin-bottom:14px;line-height:1.1}
+  .section-desc{color:var(--light);font-size:clamp(14px,1.6vw,16px);line-height:1.7}
+
+  /* HOW */
+  .how-section{padding:clamp(72px,10vw,120px) 0}
+  .flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:20px;overflow:hidden}
+  .flow-card{background:var(--bg2);padding:clamp(24px,3.5vw,40px) clamp(20px,3vw,32px);position:relative;transition:background .3s}
+  .flow-card:hover{background:rgba(0,229,160,.04)}
+  .flow-num{font-family:'Space Grotesk',var(--sysFont);font-size:clamp(44px,6vw,64px);font-weight:800;color:rgba(255,255,255,.05);line-height:1;margin-bottom:14px}
+  .flow-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
+  .flow-icon.green{background:rgba(0,229,160,.12)}
+  .flow-icon.blue{background:rgba(59,130,246,.12)}
+  .flow-icon.purple{background:rgba(139,92,246,.12)}
+  .flow-title{font-family:'Space Grotesk',var(--sysFont);font-size:19px;font-weight:600;margin-bottom:10px}
+  .flow-desc{color:var(--light);font-size:14px;line-height:1.7}
+  .flow-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:18px;z-index:2;border-radius:50%}
+
+  /* REVENUE */
+  .revenue-section{padding:clamp(72px,10vw,120px) 0;background:linear-gradient(180deg,transparent,rgba(0,229,160,.02),transparent)}
+  .revenue-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:clamp(20px,3vw,36px);backdrop-filter:blur(10px);position:relative;overflow:hidden}
+  .chart-wrap::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,160,.4),transparent)}
+  .chart-wrap h3{font-family:'Space Grotesk',var(--sysFont);font-size:19px;font-weight:600;margin-bottom:6px}
+  .chart-wrap .chart-sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .chart-canvas-wrap{position:relative;height:clamp(240px,30vw,300px)}
+  .revenue-streams{display:flex;flex-direction:column;gap:14px}
+  .stream-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;backdrop-filter:blur(10px);transition:border-color .3s,transform .2s}
+  .stream-card:hover{border-color:rgba(0,229,160,.3);transform:translateX(4px)}
+  .stream-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .stream-name{font-family:'Space Grotesk',var(--sysFont);font-size:14.5px;font-weight:600}
+  .stream-pct{font-family:'Space Grotesk',var(--sysFont);font-size:22px;font-weight:700}
+  .stream-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-bottom:10px;overflow:hidden}
+  .stream-fill{height:100%;border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+  .stream-amount{font-size:12.5px;color:var(--muted)}
+  .stream-desc{font-size:12.5px;color:var(--light);margin-top:6px;line-height:1.55}
+
+  /* FINANCIALS */
+  .financials-section{padding:clamp(72px,10vw,120px) 0}
+  .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+  .metric-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(10px);text-align:center;transition:border-color .3s,transform .3s}
+  .metric-card:hover{border-color:rgba(0,229,160,.3);transform:translateY(-4px)}
+  .metric-icon{font-size:24px;margin-bottom:12px}
+  .metric-val{font-family:'Space Grotesk',var(--sysFont);font-size:clamp(22px,3vw,28px);font-weight:700;color:var(--green);margin-bottom:6px;line-height:1}
+  .metric-label{font-size:12px;color:var(--muted);font-weight:500}
+  .metric-change{font-size:11px;color:var(--ok);margin-top:6px;font-weight:600}
+
+  .income-table{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;backdrop-filter:blur(10px)}
+  .income-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .income-header,.income-row{display:grid;grid-template-columns:minmax(220px,2fr) 1fr 1fr;padding:14px clamp(16px,2.5vw,28px);font-size:13.5px}
+  .income-header{border-bottom:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .income-row{border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s}
+  .income-row:last-child{border-bottom:0}
+  .income-row:hover{background:rgba(255,255,255,.03)}
+  .income-row.total{background:rgba(0,229,160,.05);font-weight:600;color:var(--green)}
+  .income-negative{color:var(--red)}
+  .right{text-align:right}
+
+  /* COST */
+  .cost-section{padding:clamp(72px,10vw,120px) 0}
+  .cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .waterfall{display:flex;flex-direction:column;gap:10px}
+  .waterfall-title{font-family:'Space Grotesk',var(--sysFont);font-size:19px;font-weight:600;margin-bottom:20px}
+  .waterfall-row{display:grid;grid-template-columns:minmax(140px,190px) 1fr 72px;align-items:center;gap:12px}
+  .waterfall-label{font-size:12.5px;color:var(--light)}
+  .waterfall-bar-wrap{height:34px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;position:relative}
+  .waterfall-bar{position:absolute;top:0;left:0;bottom:0;border-radius:8px 0 0 8px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+  .waterfall-bar.full{border-radius:8px}
+  .waterfall-text{position:absolute;top:0;bottom:0;left:12px;display:flex;align-items:center;font-family:'Space Grotesk',var(--sysFont);font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none;z-index:2}
+  .waterfall-val{font-family:'Space Grotesk',var(--sysFont);font-size:12.5px;font-weight:600;text-align:right}
+  .waterfall-sep{border-top:1px solid var(--border);padding-top:12px;margin-top:8px}
+  .waterfall-sep.final{border-top:1px solid rgba(0,229,160,.3)}
+
+  /* GCC FOOTPRINT */
+  .footprint-section{padding:clamp(72px,10vw,120px) 0;background:linear-gradient(180deg,transparent,rgba(59,130,246,.025),transparent)}
+  .footprint-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .country-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+  .country-card:hover{transform:translateY(-4px);border-color:rgba(0,229,160,.3)}
+  .country-flag{font-size:40px;margin-bottom:12px;line-height:1}
+  .country-name{font-family:'Space Grotesk',var(--sysFont);font-size:16px;font-weight:600;margin-bottom:4px}
+  .country-region{font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px}
+  .country-meta{font-size:12.5px;color:var(--light);line-height:1.6}
+
+  /* STRATEGIC */
+  .strategic-section{padding:clamp(72px,10vw,120px) 0}
+  .pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pillar-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+  .pillar-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(0,229,160,.08),transparent 50%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .pillar-card:hover{transform:translateY(-6px);border-color:rgba(0,229,160,.3)}
+  .pillar-card:hover::before{opacity:1}
+  .pillar-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+  .pillar-title{font-family:'Space Grotesk',var(--sysFont);font-size:17px;font-weight:600;margin-bottom:10px}
+  .pillar-desc{color:var(--light);font-size:13.5px;line-height:1.7}
+  .pillar-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:6px;margin-top:14px;letter-spacing:.3px}
+
+  /* TAKEAWAYS */
+  .takeaways-section{padding:clamp(72px,10vw,120px) 0}
+  .takeaway-box{background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(59,130,246,.05));border:1px solid rgba(0,229,160,.22);border-radius:24px;padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+  .takeaway-box::before{content:"";position:absolute;top:-60px;right:-60px;width:260px;height:260px;background:radial-gradient(circle,rgba(0,229,160,.15),transparent 70%);filter:blur(40px)}
+  .takeaway-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1;margin-top:24px}
+  .takeaway-item{display:flex;gap:14px;padding:18px;background:rgba(5,8,16,.4);border:1px solid var(--border);border-radius:14px;transition:border-color .3s,background .3s}
+  .takeaway-item:hover{border-color:rgba(0,229,160,.3);background:rgba(5,8,16,.6)}
+  .takeaway-num{font-family:'Space Grotesk',var(--sysFont);font-weight:700;font-size:20px;color:var(--green);flex-shrink:0;min-width:28px}
+  .takeaway-text{font-size:13.5px;color:var(--light);line-height:1.65}
+  .takeaway-text b{color:var(--text);font-weight:600}
+
+  /* PWC / SOURCE */
+  .pwc-section{padding:clamp(60px,8vw,100px) 0}
+  .pwc-card{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,40px);align-items:center;background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(230,92,46,.04));border:1px solid var(--border2);border-radius:24px;padding:clamp(24px,4vw,40px);backdrop-filter:blur(10px);position:relative;overflow:hidden}
+  .pwc-card::before{content:"";position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(230,92,46,.15),transparent 70%);filter:blur(40px);pointer-events:none}
+  .pwc-logo-box{width:120px;height:120px;background:#fff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);position:relative;z-index:1;padding:14px}
+  .pwc-logo-box svg{width:100%;height:auto}
+  .pwc-body{position:relative;z-index:1}
+  .pwc-kicker{font-size:11px;font-weight:700;color:#e65c2e;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:inline-block;padding:4px 12px;background:rgba(230,92,46,.1);border:1px solid rgba(230,92,46,.25);border-radius:20px}
+  .pwc-title{font-family:'Space Grotesk',var(--sysFont);font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:10px 0 6px;letter-spacing:-.5px}
+  .pwc-meta{font-size:13px;color:var(--light);line-height:1.7}
+  .pwc-meta b{color:var(--text);font-weight:600}
+  .pwc-actions{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;flex-shrink:0}
+  .btn-download{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:linear-gradient(135deg,#e65c2e,#d94315);color:#fff;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 14px 36px -12px rgba(230,92,46,.6);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+  .btn-download:hover{transform:translateY(-2px);box-shadow:0 20px 44px -10px rgba(230,92,46,.7)}
+  .btn-download svg{width:18px;height:18px;flex-shrink:0}
+  .btn-download-ghost{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--card);border:1px solid var(--border2);border-radius:12px;color:var(--light);font-size:12.5px;font-weight:500;transition:border-color .2s,color .2s}
+  .btn-download-ghost:hover{border-color:rgba(0,229,160,.3);color:var(--text)}
+  .pwc-stamp{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:14px}
+  .pwc-stamp::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;background:rgba(0,229,160,.15);color:var(--green);border-radius:50%;font-size:11px;font-weight:700}
+
+  @media(max-width:760px){
+    .pwc-card{grid-template-columns:1fr;text-align:center}
+    .pwc-logo-box{margin:0 auto;width:100px;height:100px;padding:12px}
+    .pwc-stamp{justify-content:center}
+    .pwc-actions{align-items:center}
+  }
+
+  /* FLOATING DOWNLOAD (desktop only) */
+  .float-dl{position:fixed;right:20px;bottom:20px;z-index:95;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:linear-gradient(135deg,#e65c2e,#d94315);color:#fff;border-radius:999px;font-weight:600;font-size:13px;box-shadow:0 18px 40px -12px rgba(230,92,46,.6);transition:transform .2s,opacity .3s,visibility .3s;opacity:0;visibility:hidden}
+  .float-dl.show{opacity:1;visibility:visible}
+  .float-dl:hover{transform:translateY(-2px)}
+  .float-dl svg{width:16px;height:16px}
+  @media(max-width:560px){.float-dl{right:16px;bottom:16px;padding:10px 14px;font-size:12px}}
+
+  /* FOOTER */
+  footer{padding:52px clamp(16px,4vw,40px);border-top:1px solid var(--border);text-align:center;position:relative;z-index:1}
+  .footer-logo{font-family:'Space Grotesk',var(--sysFont);font-size:22px;font-weight:700;margin-bottom:10px}
+  .footer-sub{color:var(--muted);font-size:12.5px;line-height:1.7}
+  .footer-source{display:inline-block;margin-top:18px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:6px 16px;border-radius:20px}
+
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 20px}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);will-change:opacity,transform}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}.reveal-d4{transition-delay:.32s}
+
+  /* SMALL TABLETS */
+  @media(max-width:960px){
+    .nav-links{display:none}
+    .nav-badge{display:none}
+    .nav-toggle{display:flex}
+    .hero-inner{grid-template-columns:1fr;gap:28px}
+    .hero-right{order:-1}
+    .orbital{width:min(280px,70vw)}
+    .hero{padding-top:92px}
+    .revenue-grid{grid-template-columns:1fr}
+    .metrics-grid{grid-template-columns:repeat(2,1fr)}
+    .cost-grid{grid-template-columns:1fr}
+    .pillars-grid{grid-template-columns:1fr 1fr}
+    .flow-grid{grid-template-columns:1fr}
+    .flow-arrow{display:none}
+    .footprint-grid{grid-template-columns:1fr 1fr}
+    .takeaway-list{grid-template-columns:1fr}
+  }
+  /* PHONES */
+  @media(max-width:560px){
+    .hero h1{font-size:40px;letter-spacing:-1.5px}
+    .hero-stats{grid-template-columns:1fr;max-width:360px}
+    .hero-stat{padding:16px}
+    .metrics-grid{grid-template-columns:1fr 1fr}
+    .pillars-grid{grid-template-columns:1fr}
+    .orbital{width:min(240px,62vw)}
+    .orbital-core{font-size:11px}
+    .orbit-label{font-size:9px}
+    .section-header{margin-bottom:40px}
+    .waterfall-row{grid-template-columns:minmax(110px,130px) 1fr 60px;gap:8px}
+    .waterfall-label{font-size:11.5px}
+    .waterfall-val{font-size:11.5px}
+    .hero-cta{width:100%}
+    .btn{flex:1;justify-content:center;padding:12px 16px}
+    .income-header,.income-row{grid-template-columns:minmax(160px,1.6fr) 1fr 1fr;font-size:12px;padding:12px 14px}
+    .income-header{font-size:10.5px}
+  }
+  @media(max-width:380px){
+    .hero h1{font-size:34px}
+    .metrics-grid{grid-template-columns:1fr}
+  }
+
+  /* ACCESSIBILITY */
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .orbit{animation:none}
+    .hero-tag-dot{animation:none}
+  }
+  @media(hover:none){
+    .stream-card:hover,.metric-card:hover,.pillar-card:hover,.hero-stat:hover,.country-card:hover{transform:none}
+  }
+
+  /* PRINT */
+  @media print{
+    #canvas-bg,#loader,#progress,nav,.nav-toggle,.mobile-menu,.hero-cta,.orbital{display:none!important}
+    body{background:#fff;color:#111}
+    .hero,section{padding:20px 0!important}
+    .card,.chart-wrap,.stream-card,.metric-card,.pillar-card,.country-card,.income-table,.takeaway-box{background:#fff!important;border:1px solid #ddd!important;color:#111!important;backdrop-filter:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">T</div></div>
+
+<div id="progress" aria-hidden="true"></div>
+
+<canvas id="canvas-bg" aria-hidden="true"></canvas>
+
+<nav id="nav">
+  <a href="#top" class="nav-logo" aria-label="Tamara home">
+    <div class="nav-logo-mark">T</div>
+    <span class="nav-logo-text">Tamara</span>
+  </a>
+  <div class="nav-links" role="navigation">
+    <a href="#how">How It Works</a>
+    <a href="#revenue">Revenue</a>
+    <a href="#financials">Financials</a>
+    <a href="#footprint">Footprint</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#source">Source</a>
+  </div>
+  <div class="nav-badge" aria-label="CEO briefing for fiscal year 2025">CEO BRIEFING · FY2025</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile menu">
+  <a href="#how">How It Works</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#financials">Financials</a>
+  <a href="#footprint">Footprint</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#takeaways">Key Takeaways</a>
+  <a href="#source">📄 Audited Source (PwC)</a>
+</div>
+
+<span id="top"></span>
+
+<section>
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag"><span class="hero-tag-dot"></span> Saudi Arabia's First Fintech Unicorn</div>
+        <h1>The <span>Tamara</span><br/>Business Model</h1>
+        <p class="hero-sub">A deep-dive into how Tamara generates value across Saudi Arabia, UAE, Kuwait, and Bahrain — powered by Sharia-compliant BNPL and Islamic financing.</p>
+        <div class="hero-cta">
+          <a href="#how" class="btn btn-primary">Explore the Model →</a>
+          <a href="tamara-fy2025-audited-financial-statements.pdf" download class="btn btn-ghost">📄 Download PwC-Audited Report</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat reveal">
+            <div class="hero-stat-val" data-count="1347" data-suffix="M">0</div>
+            <div class="hero-stat-label">FY2025 Revenue (SAR)</div>
+          </div>
+          <div class="hero-stat reveal reveal-d1">
+            <div class="hero-stat-val" data-count="193" data-suffix="M">0</div>
+            <div class="hero-stat-label">Net Profit (SAR)</div>
+          </div>
+          <div class="hero-stat reveal reveal-d2">
+            <div class="hero-stat-val" data-count="20" data-suffix="M+">0</div>
+            <div class="hero-stat-label">Customers Served</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="orbital" aria-hidden="true">
+          <div class="orbit orbit-1"><div class="orbit-dot orbit-dot-1"><div class="orbit-label">Merchants</div></div></div>
+          <div class="orbit orbit-2"><div class="orbit-dot orbit-dot-2"><div class="orbit-label">Customers</div></div></div>
+          <div class="orbit orbit-3"><div class="orbit-dot orbit-dot-3"><div class="orbit-label">Financing</div></div></div>
+          <div class="orbital-core">TAMARA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="how" class="how-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">The Model</div>
+      <h2 class="section-title">How Tamara Works</h2>
+      <p class="section-desc">Tamara sits between merchants and customers — paying merchants upfront, collecting from customers over time, and bearing all default risk.</p>
+    </div>
+    <div class="flow-grid reveal">
+      <div class="flow-card">
+        <div class="flow-num">01</div>
+        <div class="flow-icon green">🛒</div>
+        <div class="flow-title">Customer Shops</div>
+        <p class="flow-desc">Customer selects Tamara at checkout across 87,000+ partner merchants — online or in-store. Chooses a 2–24 month installment plan.</p>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">02</div>
+        <div class="flow-icon blue">⚡</div>
+        <div class="flow-title">Tamara Pays Merchant</div>
+        <p class="flow-desc">Tamara immediately pays the merchant the full order value minus a Merchant Discount Rate (MDR). Merchant receives payment instantly with zero default risk.</p>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">03</div>
+        <div class="flow-icon purple">💳</div>
+        <div class="flow-title">Customer Repays Tamara</div>
+        <p class="flow-desc">Customer repays Tamara over agreed installments. For longer-term plans, a processing fee (up to SAR 50) and Islamic profit margin apply. Tamara bears all credit risk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="revenue" class="revenue-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Revenue Streams</div>
+      <h2 class="section-title">How Tamara Makes Money</h2>
+      <p class="section-desc">Four distinct revenue lines — all sourced directly from Tamara's FY2025 audited financial statements.</p>
+    </div>
+    <div class="revenue-grid">
+      <div class="chart-wrap reveal">
+        <h3>Revenue Breakdown FY2025</h3>
+        <p class="chart-sub">Total: SAR 1,347,864K · Audited by PricewaterhouseCoopers</p>
+        <div class="chart-canvas-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+      <div class="revenue-streams">
+        <div class="stream-card reveal">
+          <div class="stream-header">
+            <div class="stream-name">🏪 Merchant Network Revenue</div>
+            <div class="stream-pct" style="color:var(--green)">76.6%</div>
+          </div>
+          <div class="stream-bar"><div class="stream-fill" style="background:var(--green)" data-width="76.6"></div></div>
+          <div class="stream-amount">SAR 1,031,859K — Largest revenue stream</div>
+          <div class="stream-desc">The difference between the customer's order value and the discounted amount Tamara pays to merchants (MDR). Amortised over the installment period using the effective interest method.</div>
+        </div>
+        <div class="stream-card reveal reveal-d1">
+          <div class="stream-header">
+            <div class="stream-name">💰 Customer Processing Fees</div>
+            <div class="stream-pct" style="color:var(--blue)">11.8%</div>
+          </div>
+          <div class="stream-bar"><div class="stream-fill" style="background:var(--blue)" data-width="11.8"></div></div>
+          <div class="stream-amount">SAR 159,100K — Up from SAR 5,222K in FY2024</div>
+          <div class="stream-desc">Fixed fee up to SAR 50 charged to customers for processing repayments. Applies to installment plans and longer-term financing. Recognised over the loan period.</div>
+        </div>
+        <div class="stream-card reveal reveal-d2">
+          <div class="stream-header">
+            <div class="stream-name">🕌 Profit from Islamic Financing</div>
+            <div class="stream-pct" style="color:var(--purple)">8.7%</div>
+          </div>
+          <div class="stream-bar"><div class="stream-fill" style="background:var(--purple)" data-width="8.7"></div></div>
+          <div class="stream-amount">SAR 117,777K — New in FY2025, was zero in FY2024</div>
+          <div class="stream-desc">New long-term Sharia-compliant consumer finance product launched in FY2025. Profit recognised using the effective interest method over the asset's expected life.</div>
+        </div>
+        <div class="stream-card reveal reveal-d3">
+          <div class="stream-header">
+            <div class="stream-name">📊 Other Servicing Revenue</div>
+            <div class="stream-pct" style="color:var(--gold)">2.9%</div>
+          </div>
+          <div class="stream-bar"><div class="stream-fill" style="background:var(--gold)" data-width="2.9"></div></div>
+          <div class="stream-amount">SAR 39,128K — Refund fees + Marketing income</div>
+          <div class="stream-desc">Includes refund processing fees (SAR 29,028K), merchant marketing services (SAR 10,266K), and settlement fees charged when merchant payments are processed before agreed thresholds.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="financials" class="financials-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">FY2025 Performance</div>
+      <h2 class="section-title">Financial Results</h2>
+      <p class="section-desc">From loss-making in FY2024 to SAR 193M net profit in FY2025. A complete financial turnaround.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card reveal">
+        <div class="metric-icon">📈</div>
+        <div class="metric-val" data-count="1348" data-suffix="M">0</div>
+        <div class="metric-label">Total Revenue (SAR)</div>
+        <div class="metric-change">↑ 90% vs FY2024</div>
+      </div>
+      <div class="metric-card reveal reveal-d1">
+        <div class="metric-icon">💎</div>
+        <div class="metric-val" data-count="609" data-suffix="M">0</div>
+        <div class="metric-label">Gross Profit (SAR)</div>
+        <div class="metric-change">↑ 297% vs FY2024</div>
+      </div>
+      <div class="metric-card reveal reveal-d2">
+        <div class="metric-icon">🏆</div>
+        <div class="metric-val" data-count="193" data-suffix="M">0</div>
+        <div class="metric-label">Net Profit (SAR)</div>
+        <div class="metric-change">First profitable year</div>
+      </div>
+      <div class="metric-card reveal reveal-d3">
+        <div class="metric-icon">⚡</div>
+        <div class="metric-val" data-count="45.2" data-suffix="%">0</div>
+        <div class="metric-label">Gross Margin</div>
+        <div class="metric-change">vs 21.7% in FY2024</div>
+      </div>
+    </div>
+
+    <div class="chart-wrap reveal" style="margin-bottom:28px">
+      <h3>Revenue Growth · FY2024 vs FY2025</h3>
+      <p class="chart-sub">SAR thousands, by revenue stream</p>
+      <div class="chart-canvas-wrap" style="height:300px"><canvas id="growthChart"></canvas></div>
+    </div>
+
+    <div class="income-table reveal">
+      <div class="income-wrap">
+        <div class="income-header">
+          <div>Line Item</div>
+          <div class="right">FY2025 (SAR K)</div>
+          <div class="right">FY2024 (SAR K)</div>
+        </div>
+        <div class="income-row"><div>🏪 Merchant Network Revenue</div><div class="right" style="color:var(--green)">1,031,859</div><div class="right" style="color:var(--light)">662,224</div></div>
+        <div class="income-row"><div>🕌 Profit from Islamic Financing</div><div class="right" style="color:var(--green)">117,777</div><div class="right" style="color:var(--muted)">—</div></div>
+        <div class="income-row"><div>💳 Customer Processing Fees</div><div class="right" style="color:var(--green)">159,100</div><div class="right" style="color:var(--light)">5,222</div></div>
+        <div class="income-row"><div>📊 Other Servicing Revenue</div><div class="right" style="color:var(--green)">39,128</div><div class="right" style="color:var(--light)">40,950</div></div>
+        <div class="income-row total"><div>Total Revenue</div><div class="right">1,347,864</div><div class="right">708,396</div></div>
+        <div class="income-row"><div class="income-negative">Processing &amp; Servicing Cost</div><div class="right income-negative">(364,612)</div><div class="right income-negative">(249,707)</div></div>
+        <div class="income-row"><div class="income-negative">Funding Cost</div><div class="right income-negative">(220,416)</div><div class="right income-negative">(145,830)</div></div>
+        <div class="income-row"><div class="income-negative">Expected Credit Loss (net)</div><div class="right income-negative">(153,498)</div><div class="right income-negative">(159,274)</div></div>
+        <div class="income-row total"><div>Gross Profit</div><div class="right">609,338</div><div class="right">153,585</div></div>
+        <div class="income-row"><div class="income-negative">Total Operating Expenses</div><div class="right income-negative">(388,167)</div><div class="right income-negative">(283,104)</div></div>
+        <div class="income-row total" style="border-top:1px solid rgba(0,229,160,.3)"><div>Net Profit / (Loss)</div><div class="right" style="color:var(--ok)">193,347</div><div class="right" style="color:var(--red)">(130,127)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="cost-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Cost Structure</div>
+      <h2 class="section-title">Where Tamara Invests</h2>
+      <p class="section-desc">Transactional costs dominate — funding the receivables book. Operating leverage improving rapidly as revenue scales.</p>
+    </div>
+    <div class="cost-grid">
+      <div class="chart-wrap reveal">
+        <h3>Cost Breakdown FY2025</h3>
+        <p class="chart-sub">SAR thousands · Total: 1,126,690K</p>
+        <div class="chart-canvas-wrap" style="height:320px"><canvas id="costChart"></canvas></div>
+      </div>
+      <div class="chart-wrap reveal reveal-d1">
+        <h3 class="waterfall-title" style="margin-bottom:20px">Revenue → Net Profit Waterfall</h3>
+        <div class="waterfall">
+          <div class="waterfall-row"><div class="waterfall-label">Total Revenue</div><div class="waterfall-bar-wrap"><div class="waterfall-bar full" style="background:var(--green)" data-width="100"></div><div class="waterfall-text">SAR 1,347M</div></div><div class="waterfall-val" style="color:var(--green)">1,347M</div></div>
+          <div class="waterfall-row"><div class="waterfall-label" style="color:var(--red)">– Processing &amp; Servicing</div><div class="waterfall-bar-wrap"><div class="waterfall-bar" style="background:var(--red)" data-width="27"></div><div class="waterfall-text">SAR 365M</div></div><div class="waterfall-val" style="color:var(--red)">(365M)</div></div>
+          <div class="waterfall-row"><div class="waterfall-label" style="color:var(--red)">– Funding Cost</div><div class="waterfall-bar-wrap"><div class="waterfall-bar" style="background:var(--orange)" data-width="16"></div><div class="waterfall-text">SAR 220M</div></div><div class="waterfall-val" style="color:var(--orange)">(220M)</div></div>
+          <div class="waterfall-row"><div class="waterfall-label" style="color:var(--red)">– Credit Loss (net)</div><div class="waterfall-bar-wrap"><div class="waterfall-bar" style="background:var(--gold)" data-width="11"></div><div class="waterfall-text">SAR 153M</div></div><div class="waterfall-val" style="color:var(--gold)">(153M)</div></div>
+          <div class="waterfall-row waterfall-sep"><div class="waterfall-label" style="font-weight:600">= Gross Profit</div><div class="waterfall-bar-wrap"><div class="waterfall-bar" style="background:var(--blue)" data-width="45"></div><div class="waterfall-text">SAR 609M</div></div><div class="waterfall-val" style="color:var(--blue)">609M</div></div>
+          <div class="waterfall-row"><div class="waterfall-label" style="color:var(--red)">– Operating Expenses</div><div class="waterfall-bar-wrap"><div class="waterfall-bar" style="background:#94a3b8" data-width="29"></div><div class="waterfall-text">SAR 388M</div></div><div class="waterfall-val" style="color:#94a3b8">(388M)</div></div>
+          <div class="waterfall-row waterfall-sep final"><div class="waterfall-label" style="font-weight:700;color:var(--green)">= Net Profit</div><div class="waterfall-bar-wrap"><div class="waterfall-bar" style="background:linear-gradient(90deg,var(--green),var(--blue))" data-width="14"></div><div class="waterfall-text">SAR 193M</div></div><div class="waterfall-val" style="color:var(--green)">193M</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="footprint" class="footprint-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Geographic Footprint</div>
+      <h2 class="section-title">GCC Network</h2>
+      <p class="section-desc">Tamara operates across four GCC markets, anchored by its Saudi Arabia base.</p>
+    </div>
+    <div class="footprint-grid">
+      <div class="country-card reveal">
+        <div class="country-flag">🇸🇦</div>
+        <div class="country-name">Saudi Arabia</div>
+        <div class="country-region">Home Market</div>
+        <div class="country-meta">SAMA-licensed<br/>HQ · Riyadh<br/>Largest revenue contributor</div>
+      </div>
+      <div class="country-card reveal reveal-d1">
+        <div class="country-flag">🇦🇪</div>
+        <div class="country-name">UAE</div>
+        <div class="country-region">Expansion</div>
+        <div class="country-meta">Dubai &amp; Abu Dhabi<br/>Fastest-growing segment<br/>Partnered merchants</div>
+      </div>
+      <div class="country-card reveal reveal-d2">
+        <div class="country-flag">🇰🇼</div>
+        <div class="country-name">Kuwait</div>
+        <div class="country-region">Growth Market</div>
+        <div class="country-meta">Retail &amp; e-commerce<br/>Strategic partnerships<br/>Rapid merchant adoption</div>
+      </div>
+      <div class="country-card reveal reveal-d3">
+        <div class="country-flag">🇧🇭</div>
+        <div class="country-name">Bahrain</div>
+        <div class="country-region">Launch Market</div>
+        <div class="country-meta">Regional fintech hub<br/>Digital-first adoption<br/>Strategic beachhead</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="strategy" class="strategic-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Competitive Position</div>
+      <h2 class="section-title">Why Tamara Wins</h2>
+      <p class="section-desc">Six structural advantages that make Tamara's position defensible in the GCC market.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-icon" style="background:rgba(0,229,160,.12)">🏛️</div>
+        <div class="pillar-title">SAMA Licensed</div>
+        <p class="pillar-desc">First and only BNPL player with a full SAMA consumer finance license in Saudi Arabia. A structural moat global competitors cannot quickly replicate.</p>
+        <span class="pillar-tag" style="background:rgba(0,229,160,.1);color:var(--green)">Regulatory</span>
+      </div>
+      <div class="pillar-card reveal reveal-d1">
+        <div class="pillar-icon" style="background:rgba(139,92,246,.12)">🕌</div>
+        <div class="pillar-title">100% Sharia-Compliant</div>
+        <p class="pillar-desc">Full Sharia compliance with dedicated Sharia Committee oversight. No late fees charged to customers — a deliberate strategic and ethical choice aligned with KSA values.</p>
+        <span class="pillar-tag" style="background:rgba(139,92,246,.1);color:var(--purple)">Culture-fit</span>
+      </div>
+      <div class="pillar-card reveal reveal-d2">
+        <div class="pillar-icon" style="background:rgba(59,130,246,.12)">🌍</div>
+        <div class="pillar-title">GCC Network Scale</div>
+        <p class="pillar-desc">87,000+ merchant partners and 20M+ customers across Saudi Arabia, UAE, Kuwait, and Bahrain. Network effects compound with every new merchant and customer added.</p>
+        <span class="pillar-tag" style="background:rgba(59,130,246,.1);color:var(--blue)">Scale</span>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-icon" style="background:rgba(245,158,11,.12)">💡</div>
+        <div class="pillar-title">Islamic Financing Product</div>
+        <p class="pillar-desc">New FY2025 long-term financing product generated SAR 117.8M in its first year — up from zero. Opens an entirely new TAM beyond short-term BNPL.</p>
+        <span class="pillar-tag" style="background:rgba(245,158,11,.1);color:var(--gold)">Growth</span>
+      </div>
+      <div class="pillar-card reveal reveal-d1">
+        <div class="pillar-icon" style="background:rgba(34,197,94,.12)">📉</div>
+        <div class="pillar-title">Improving Credit Quality</div>
+        <p class="pillar-desc">Expected credit loss fell from SAR 159.3M in FY2024 to SAR 153.5M in FY2025 despite 2× revenue growth — demonstrating sharper AI-driven credit underwriting.</p>
+        <span class="pillar-tag" style="background:rgba(34,197,94,.1);color:var(--ok)">Risk</span>
+      </div>
+      <div class="pillar-card reveal reveal-d2">
+        <div class="pillar-icon" style="background:rgba(236,72,153,.12)">🔗</div>
+        <div class="pillar-title">Scalable Capital Structure</div>
+        <p class="pillar-desc">SAR 3.75B Sharia-compliant securitisation facility (Murabaha) maturing August 2029. Backed by Citi, Apollo Global Management, and Goldman Sachs.</p>
+        <span class="pillar-tag" style="background:rgba(236,72,153,.1);color:var(--pink)">Capital</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="takeaways" class="takeaways-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Executive Summary</div>
+      <h2 class="section-title">Key Takeaways for the CEO</h2>
+      <p class="section-desc">Six things to remember about Tamara's business model and FY2025 inflection.</p>
+    </div>
+    <div class="takeaway-box reveal">
+      <ul class="takeaway-list">
+        <li class="takeaway-item"><span class="takeaway-num">01</span><div class="takeaway-text"><b>Two-sided network business.</b> Tamara pays merchants upfront and collects from customers over time — earning on both sides while bearing all default risk.</div></li>
+        <li class="takeaway-item"><span class="takeaway-num">02</span><div class="takeaway-text"><b>Merchant Network is the anchor.</b> 76.6% of revenue (SAR 1.03B) comes from the MDR spread — the single most important revenue driver.</div></li>
+        <li class="takeaway-item"><span class="takeaway-num">03</span><div class="takeaway-text"><b>Islamic financing is the new growth engine.</b> SAR 117.8M in year one, from zero — opens a TAM well beyond short-term BNPL.</div></li>
+        <li class="takeaway-item"><span class="takeaway-num">04</span><div class="takeaway-text"><b>First profitable year.</b> SAR 193M net profit vs. SAR 130M loss prior year — gross margin jumped from 21.7% to 45.2%.</div></li>
+        <li class="takeaway-item"><span class="takeaway-num">05</span><div class="takeaway-text"><b>Credit risk is being de-risked.</b> Loan book 2× but credit losses fell — sharper AI-driven underwriting showing operating leverage.</div></li>
+        <li class="takeaway-item"><span class="takeaway-num">06</span><div class="takeaway-text"><b>Structural moat.</b> Only full SAMA-licensed BNPL player, fully Sharia-compliant, backed by SAR 3.75B Citi/Apollo/Goldman facility.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="source" class="pwc-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Source &amp; Audit</div>
+      <h2 class="section-title">Independently Audited by PwC</h2>
+      <p class="section-desc">Every figure on this page is sourced directly from Tamara's consolidated FY2025 financial statements, audited by PricewaterhouseCoopers and signed April 1, 2026.</p>
+    </div>
+    <div class="pwc-card reveal">
+      <div class="pwc-logo-box" aria-label="PricewaterhouseCoopers logo">
+        <svg viewBox="0 0 240 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g>
+            <path d="M20 20 L50 20 L50 35 L38 35 L38 70 L20 70 Z" fill="#e65c2e"/>
+            <path d="M58 20 L88 20 L88 35 L76 35 L76 70 L58 70 Z" fill="#f28f3b"/>
+            <path d="M96 20 L126 20 L126 35 L114 35 L114 70 L96 70 Z" fill="#dc3522"/>
+            <path d="M134 20 L164 20 L164 35 L152 35 L152 70 L134 70 Z" fill="#a4243b"/>
+          </g>
+          <text x="20" y="86" font-family="Arial,sans-serif" font-size="18" font-weight="900" fill="#2d2d2d" letter-spacing="-0.5">pwc</text>
+        </svg>
+      </div>
+      <div class="pwc-body">
+        <span class="pwc-kicker">Independent Auditor's Report</span>
+        <div class="pwc-title">FY2025 Consolidated Financial Statements</div>
+        <div class="pwc-meta">
+          <b>PricewaterhouseCoopers Public Accountants</b> — Laysen Valley Tower 12 &amp; 13, King Khaled Road, Riyadh<br/>
+          Signed by <b>Mohammed M. Alattas</b>, License No. 769 · <b>April 1, 2026</b><br/>
+          42 pages · PDF · 3.0 MB · For the year ended December 31, 2025
+        </div>
+        <div class="pwc-stamp">Unqualified opinion · Prepared under IFRS endorsed in KSA &amp; SOCPA</div>
+      </div>
+      <div class="pwc-actions">
+        <a class="btn-download" href="tamara-fy2025-audited-financial-statements.pdf" download target="_blank" rel="noopener" aria-label="Download audited financial statements PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download Full Report
+        </a>
+        <a class="btn-download-ghost" href="tamara-fy2025-audited-financial-statements.pdf" target="_blank" rel="noopener" aria-label="Open PDF in new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          Open in New Tab
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="float-dl" id="floatDl" href="tamara-fy2025-audited-financial-statements.pdf" download aria-label="Download audited PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+  Download PwC-Audited Report
+</a>
+
+<footer>
+  <div class="footer-logo">Tamara Finance Company</div>
+  <div class="footer-sub">شركة تمارا للتمويل · Under SAMA License No. 95/أش/202502 · Capital SAR 515,000,000</div>
+  <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+    <a class="footer-source" href="tamara-fy2025-audited-financial-statements.pdf" download style="text-decoration:none;color:var(--green);border-color:rgba(0,229,160,.25);background:rgba(0,229,160,.05)">📄 Download source PDF (audited by PwC)</a>
+    <span class="footer-source">Approved April 1, 2026 · Mohammed M. Alattas, License No. 769</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // LOADER
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('loader').classList.add('hide'); }, 250);
+  });
+
+  // SCROLL PROGRESS + NAV STATE
+  var progress = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var floatDl = document.getElementById('floatDl');
+  var sourceEl = document.getElementById('source');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var h = document.documentElement;
+      var pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = pct + '%';
+      if(h.scrollTop > 20) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+      // active link
+      var y = h.scrollTop + 120;
+      var sections = ['how','revenue','financials','footprint','strategy','source'];
+      var current = '';
+      for(var i=0;i<sections.length;i++){
+        var el = document.getElementById(sections[i]);
+        if(el && el.offsetTop <= y) current = sections[i];
+      }
+      navLinks.forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+      // floating download button — show after first viewport, hide when pwc section itself is on-screen
+      if(floatDl && sourceEl){
+        var srcTop = sourceEl.getBoundingClientRect().top;
+        var show = h.scrollTop > h.clientHeight * 0.6 && srcTop > h.clientHeight * 0.2;
+        floatDl.classList.toggle('show', show);
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // MOBILE NAV
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function(){
+    var open = toggle.classList.toggle('open');
+    menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      toggle.classList.remove('open');
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // CANVAS BG (lean + mobile-aware)
+  var canvas = document.getElementById('canvas-bg');
+  var ctx = canvas.getContext('2d', {alpha:true});
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var particles = [];
+  var W=0, H=0, running=true, gridSize=80;
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    gridSize = W < 600 ? 60 : 80;
+  }
+  function particleCount(){
+    if(reduced) return 0;
+    if(W < 600) return 30;
+    if(W < 1000) return 60;
+    return 100;
+  }
+  function Particle(){ this.reset(); }
+  Particle.prototype.reset = function(){
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.r = Math.random()*1.4 + .3;
+    this.vx = (Math.random()-.5)*.25;
+    this.vy = (Math.random()-.5)*.25;
+    this.alpha = Math.random()*.45 + .1;
+    var r = Math.random();
+    this.color = r>.7 ? '0,229,160' : r>.4 ? '59,130,246' : '139,92,246';
+  };
+  Particle.prototype.step = function(){
+    this.x += this.vx; this.y += this.vy;
+    if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+  };
+  Particle.prototype.draw = function(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(' + this.color + ',' + this.alpha + ')';
+    ctx.fill();
+  };
+  function spawn(){
+    particles = [];
+    var n = particleCount();
+    for(var i=0;i<n;i++) particles.push(new Particle());
+  }
+  function drawGrid(){
+    ctx.strokeStyle = 'rgba(255,255,255,.03)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for(var x=0;x<W;x+=gridSize){ ctx.moveTo(x,0); ctx.lineTo(x,H); }
+    for(var y=0;y<H;y+=gridSize){ ctx.moveTo(0,y); ctx.lineTo(W,y); }
+    ctx.stroke();
+  }
+  var lastFrame = 0;
+  var targetFps = W<600 ? 30 : 50;
+  var frameMs = 1000/targetFps;
+  function animate(ts){
+    if(!running) return;
+    requestAnimationFrame(animate);
+    if(ts - lastFrame < frameMs) return;
+    lastFrame = ts;
+    ctx.clearRect(0,0,W,H);
+    drawGrid();
+    for(var i=0;i<particles.length;i++){ particles[i].step(); particles[i].draw(); }
+  }
+  resize(); spawn();
+  if(!reduced) requestAnimationFrame(animate);
+  var resizeTo;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTo);
+    resizeTo = setTimeout(function(){ resize(); spawn(); targetFps = W<600?30:50; frameMs = 1000/targetFps; }, 150);
+  });
+  document.addEventListener('visibilitychange', function(){
+    running = !document.hidden;
+    if(running && !reduced) requestAnimationFrame(animate);
+  });
+
+  // REVEAL
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+
+  // COUNT UP
+  function countUp(el){
+    var target = parseFloat(el.dataset.count);
+    var suffix = el.dataset.suffix || '';
+    var isFloat = target % 1 !== 0;
+    var duration = reduced ? 400 : 1800;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var ease = 1 - Math.pow(1 - p, 4);
+      var val = target * ease;
+      el.textContent = (isFloat ? val.toFixed(1) : Math.floor(val)) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counterObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:.3});
+  document.querySelectorAll('.hero-stats,.metrics-grid').forEach(function(el){ counterObs.observe(el); });
+
+  // BAR WIDTHS
+  var barObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-width]').forEach(function(bar,i){
+          setTimeout(function(){ bar.style.width = bar.dataset.width + '%'; }, 80 + i*60);
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:.2});
+  document.querySelectorAll('.revenue-streams,.waterfall').forEach(function(el){ barObs.observe(el); });
+
+  // LAZY LOAD CHART.JS — only when charts enter viewport
+  var chartLoaded = false, chartLoading = null;
+  function loadChart(){
+    if(chartLoaded) return Promise.resolve(window.Chart);
+    if(chartLoading) return chartLoading;
+    chartLoading = new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+      s.async = true;
+      s.onload = function(){ chartLoaded = true; res(window.Chart); };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return chartLoading;
+  }
+  var chartTooltip = {
+    backgroundColor:'rgba(5,8,16,.95)',
+    titleColor:'#f1f5f9', bodyColor:'#94a3b8',
+    borderColor:'rgba(255,255,255,.1)', borderWidth:1,
+    padding:10, cornerRadius:8
+  };
+  function mountRevenue(){
+    var c = document.getElementById('revenueChart');
+    if(!c || c._mounted) return;
+    c._mounted = true;
+    new Chart(c.getContext('2d'),{
+      type:'doughnut',
+      data:{
+        labels:['Merchant Network','Customer Processing','Islamic Financing','Other Servicing'],
+        datasets:[{
+          data:[1031859,159100,117777,39128],
+          backgroundColor:['rgba(0,229,160,.85)','rgba(59,130,246,.85)','rgba(139,92,246,.85)','rgba(245,158,11,.85)'],
+          borderColor:['#050810'], borderWidth:3, hoverOffset:8
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false, cutout:'68%',
+        animation:{duration: reduced?0:900},
+        plugins:{
+          legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:11,family:'Inter'},padding:14,boxWidth:10,boxHeight:10,usePointStyle:true}},
+          tooltip: Object.assign({
+            callbacks:{ label:function(ctx){ var v=(ctx.raw/1000).toFixed(0); var p=((ctx.raw/1347864)*100).toFixed(1); return ' SAR '+v+'M · '+p+'%'; } }
+          }, chartTooltip)
+        }
+      }
+    });
+  }
+  function mountCost(){
+    var c = document.getElementById('costChart');
+    if(!c || c._mounted) return;
+    c._mounted = true;
+    new Chart(c.getContext('2d'),{
+      type:'bar',
+      data:{
+        labels:['Processing &\nServicing','Funding\nCost','Credit\nLoss','Sales &\nMarketing','Product\nDev','G&A'],
+        datasets:[{
+          label:'FY2025 (SAR K)',
+          data:[364612,220416,153498,48948,52895,286324],
+          backgroundColor:['rgba(248,113,113,.8)','rgba(251,146,60,.8)','rgba(245,158,11,.8)','rgba(59,130,246,.7)','rgba(139,92,246,.7)','rgba(148,163,184,.7)'],
+          borderRadius:6, borderSkipped:false
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        animation:{duration: reduced?0:900},
+        plugins:{
+          legend:{display:false},
+          tooltip: Object.assign({
+            callbacks:{ label:function(ctx){ return ' SAR '+(ctx.raw/1000).toFixed(0)+'M'; } }
+          }, chartTooltip)
+        },
+        scales:{
+          x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{size:10}}},
+          y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{size:10},callback:function(v){return (v/1000).toFixed(0)+'M';}}}
+        }
+      }
+    });
+  }
+  function mountGrowth(){
+    var c = document.getElementById('growthChart');
+    if(!c || c._mounted) return;
+    c._mounted = true;
+    new Chart(c.getContext('2d'),{
+      type:'bar',
+      data:{
+        labels:['Merchant\nNetwork','Customer\nProcessing','Islamic\nFinancing','Other\nServicing'],
+        datasets:[
+          {label:'FY2024', data:[662224,5222,0,40950], backgroundColor:'rgba(148,163,184,.5)', borderRadius:6, borderSkipped:false},
+          {label:'FY2025', data:[1031859,159100,117777,39128], backgroundColor:'rgba(0,229,160,.85)', borderRadius:6, borderSkipped:false}
+        ]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        animation:{duration: reduced?0:900},
+        plugins:{
+          legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:11,family:'Inter'},padding:12,boxWidth:10,boxHeight:10,usePointStyle:true}},
+          tooltip: Object.assign({
+            callbacks:{ label:function(ctx){ return ' '+ctx.dataset.label+': SAR '+(ctx.raw/1000).toFixed(0)+'M'; } }
+          }, chartTooltip)
+        },
+        scales:{
+          x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{size:10}}},
+          y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{size:10},callback:function(v){return (v/1000).toFixed(0)+'M';}}}
+        }
+      }
+    });
+  }
+  var chartObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      loadChart().then(function(){
+        var id = e.target.id;
+        if(id === 'revenueChart') mountRevenue();
+        else if(id === 'costChart') mountCost();
+        else if(id === 'growthChart') mountGrowth();
+      });
+      chartObs.unobserve(e.target);
+    });
+  }, {threshold:0, rootMargin:'200px 0px'});
+  ['revenueChart','costChart','growthChart'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) chartObs.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
